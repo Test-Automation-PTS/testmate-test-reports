@@ -1,1 +1,1 @@
-{"reportName":"Playbot report · Barmenia-dev · run #196","testRuns":[],"statistic":{"failed":2,"broken":0,"skipped":0,"passed":40,"unknown":0,"total":42},"time":{"start":1796816478684,"stop":1796817084980,"duration":606296,"minDuration":3377,"maxDuration":240888,"sumDuration":1745969}}
+{"reportName":"Playbot report · Barmenia-dev · run #198","testRuns":[],"statistic":{"failed":1,"broken":0,"skipped":0,"passed":41,"unknown":0,"total":42},"time":{"start":1796829008875,"stop":1796829497342,"duration":488467,"minDuration":2730,"maxDuration":205062,"sumDuration":1652782}}
