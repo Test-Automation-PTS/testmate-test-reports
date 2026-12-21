@@ -1,0 +1,1 @@
+[{"uid":"5578ac0d97e487d2","name":"User Can Log In","time":{"start":1797883611138,"stop":1797883643663,"duration":32525},"status":"passed","severity":"normal"},{"uid":"a62be0becf54d412","name":"Anonymous User Sees Login Form","time":{"start":1797883579780,"stop":1797883610329,"duration":30549},"status":"passed","severity":"normal"}]
