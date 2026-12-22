@@ -1,0 +1,30 @@
+### Self-Healing: investigation\_incomplete
+
+Selbständige Untersuchung von 2 Testfällen; Analyse, Reparatur und gezielte Neuläufe teilen sich maximal 300 Sekunden pro Testfall. Die vollständige Regression erfolgt anschließend.
+
+**Fix / Entscheidung:** Kein Fix übernommen. Die Anmeldung bleibt laut journey-5 im Ladezustand und verhindert den Nachweis der erforderlichen Navigation
+Der hängende Anmeldespinner und der vorgelagerte RAG-Fehler lassen einen Fehler beim Word-Download unbelegt
+
+- **Tests.Regression.Requirement::REQ-GEN-07 Manual Sources Can Be Analyzed And Consolidated** (unklar): Die Anmeldung bleibt laut journey-5 im Ladezustand und verhindert den Nachweis der erforderlichen Navigation Die Anmeldung bleibt laut journey-5 im Ladezustand und verhindert den Nachweis der erforderlichen Navigation
+- **Tests.Regression.Requirement::REQ-GEN-08 Generate Template-Based Draft And Download Word File** (unklar): Der hängende Anmeldespinner und der vorgelagerte RAG-Fehler lassen einen Fehler beim Word-Download unbelegt Der hängende Anmeldespinner und der vorgelagerte RAG-Fehler lassen einen Fehler beim Word-Download unbelegt
+
+**Aktive Journey-Erkundung:** Aktive Journey-Erkundung: 1 bestehende Fehler untersucht, 10 UI-Aktionen, 0 mögliche Abläufe. Ein gefundener Ablauf ist noch kein validierter Fix.
+
+- **Tests.Regression.Requirement::REQ-GEN-08 Generate Template-Based Draft And Download Word File**: Erkundungsbudget beendet; kein bestätigter Ablauf.
+  - 1. wait: Warte auf das Laden der Anmeldeseite. (Aktion fehlgeschlagen)
+  - 2. fill: Trage die konfigurierte Testkonto-E-Mail ein, um den Ablauf zur Vorlagenerstellung fortzusetzen.
+  - 3. fill: Trage das konfigurierte Testpasswort ein, um den Vorlagenablauf fortzusetzen.
+  - 4. click: Melde mich mit den konfigurierten Testzugangsdaten an, um den Vorlagenablauf fortzusetzen.
+  - 5. wait: Warte auf die sichtbare Antwort der Anmeldung. (Aktion fehlgeschlagen)
+
+**Journey-Vergleich: alter und neuer Ablauf**
+
+- **Tests.Regression.Requirement::REQ-GEN-07 Manual Sources Can Be Analyzed And Consolidated**: Ob die neue Journey das Ziel erfüllt, ist noch nicht nachgewiesen. Es fehlt ein erfolgreicher normaler Validierungslauf mit den unveränderten fachlichen Prüfungen.
+- **Tests.Regression.Requirement::REQ-GEN-08 Generate Template-Based Draft And Download Word File**: Ob die neue Journey das Ziel erfüllt, ist noch nicht nachgewiesen. Es fehlt ein erfolgreicher normaler Validierungslauf mit den unveränderten fachlichen Prüfungen.
+
+Schritte und Screenshots links/rechts: `private-journey-comparison/index.html` im privaten `self-healing-report`-Artefakt herunterladen und öffnen.
+[Privates Vergleichsartefakt im Actions-Lauf](https://github.com/Test-Automation-PTS/testmate-test/actions/runs/51048767671)
+
+**Tokens:** Tokenverbrauch des gesamten Healing-Laufs: 1.198.957 Tokens (Eingabe: 1.192.306, Ausgabe: 6.651, davon Eingabe aus Cache: 109.132).
+
+Diagnose und Erkundung ersetzen weder das ursprüngliche Testergebnis noch die normale Validierung eines Fixes.
