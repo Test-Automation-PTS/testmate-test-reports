@@ -1,0 +1,21 @@
+### Self-Healing: investigation\_incomplete
+
+Selbständige Untersuchung von 2 Testfällen; Analyse, Reparatur und gezielte Neuläufe teilen sich maximal 300 Sekunden pro Testfall. Die vollständige Regression erfolgt anschließend.
+
+**Fix / Entscheidung:** Kein Fix übernommen. Die Anwendung meldet einen unpassenden RAG-Index. Aktiven Index und Such- oder Embedding-Konfiguration prüfen. Der Test bleibt fehlgeschlagen.
+Die Anwendung meldet einen unpassenden RAG-Index. Aktiven Index und Such- oder Embedding-Konfiguration prüfen. Der Test bleibt fehlgeschlagen.
+
+- **Tests.Regression.Requirement::REQ-GEN-07 Manual Sources Can Be Analyzed And Consolidated** (unklar): Die Anwendung meldet einen unpassenden RAG-Index. Aktiven Index und Such- oder Embedding-Konfiguration prüfen. Der Test bleibt fehlgeschlagen. Die Anwendung meldet einen unpassenden RAG-Index. Aktiven Index und Such- oder Embedding-Konfiguration prüfen. Der Test bleibt fehlgeschlagen.
+- **Tests.Regression.Requirement::REQ-GEN-08 Generate Template-Based Draft And Download Word File** (unklar): Die Anwendung meldet einen unpassenden RAG-Index. Aktiven Index und Such- oder Embedding-Konfiguration prüfen. Der Test bleibt fehlgeschlagen. Die Anwendung meldet einen unpassenden RAG-Index. Aktiven Index und Such- oder Embedding-Konfiguration prüfen. Der Test bleibt fehlgeschlagen.
+
+**Journey-Vergleich: alter und neuer Ablauf**
+
+- **Tests.Regression.Requirement::REQ-GEN-07 Manual Sources Can Be Analyzed And Consolidated**: Ob die neue Journey das Ziel erfüllt, ist noch nicht nachgewiesen. Es fehlt ein erfolgreicher normaler Validierungslauf mit den unveränderten fachlichen Prüfungen.
+- **Tests.Regression.Requirement::REQ-GEN-08 Generate Template-Based Draft And Download Word File**: Ob die neue Journey das Ziel erfüllt, ist noch nicht nachgewiesen. Es fehlt ein erfolgreicher normaler Validierungslauf mit den unveränderten fachlichen Prüfungen.
+
+Schritte und Screenshots links/rechts: `private-journey-comparison/index.html` im privaten `self-healing-report`-Artefakt herunterladen und öffnen.
+[Privates Vergleichsartefakt im Actions-Lauf](https://github.com/Test-Automation-PTS/testmate-test/actions/runs/51092423190)
+
+**Tokens:** Tokenverbrauch des gesamten Healing-Laufs: 14.757 Tokens (Eingabe: 14.622, Ausgabe: 135, davon Eingabe aus Cache: 0).
+
+Diagnose und Erkundung ersetzen weder das ursprüngliche Testergebnis noch die normale Validierung eines Fixes.
