@@ -1,69 +1,98 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-05 Requirements XLS","Self-healing","","passed","","","Tests.Regression.Import","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-ANL-01 Questions Analysis Editor And Version","Self-healing","","passed","","","Tests.Regression.Analysis","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-06 Test Cases CSV","Self-healing","","passed","","","Tests.Regression.Import","",""
 "Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-08 Test Cases XLS","Self-healing","","passed","","","Tests.Regression.Import","",""
 "Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-09 Logical Case Generation Requires Test Objects","Self-healing","","passed","","","Tests.Regression.Design","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-05 Standard Cases And Matching Controls","Self-healing","","passed","","","Tests.Regression.Design","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-ANL-03 Questions Empty State Info Box","Self-healing","","passed","","","Tests.Regression.Analysis","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-GEN-03 Reset Search Hides Requirement Drafts","Self-healing","","passed","","","Tests.Regression.Requirement","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-GEN-04 Draft Filters Are Displayed","Self-healing","","passed","","","Tests.Regression.Requirement","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-GEN-06 Editable Draft Fields And Removal Controls Are Enabled","Self-healing","","passed","","","Tests.Regression.Requirement","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-10 Unsupported Test Case Import File Is Rejected","Self-healing","","passed","","","Tests.Regression.Import","",""
 "Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-GEN-02 Draft Cards Show Their Attributes","Self-healing","","passed","","","Tests.Regression.Requirement","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-03 Requirements CSV","Self-healing","","passed","","","Tests.Regression.Import","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","HOME-02 Light Theme Persists Across Login","Self-healing","","passed","","","Tests.Regression.Home","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","HOME-05 Jira Requirement And Metadata","Self-healing","","passed","","","Tests.Regression.Home","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-GEN-06 Editable Draft Fields And Removal Controls Are Enabled","Self-healing","","passed","","","Tests.Regression.Requirement","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-02 Design Methods Editor And Version","Self-healing","","passed","","","Tests.Regression.Design","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-GEN-01 Show Requirement Drafts Without A Loaded Requirement","Self-healing","","passed","","","Tests.Regression.Requirement","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-07 Test Cases XLSX","Self-healing","","passed","","","Tests.Regression.Import","",""
 "Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","CONTEXT-02 Context cards are visible for manual requirements","Self-healing","","passed","","","Tests.Regression.Context","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-06 Risk Scores Are Descending","Self-healing","","passed","","","Tests.Regression.Design","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-ANL-01 Questions Analysis Editor And Version","Self-healing","","passed","","","Tests.Regression.Analysis","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","HOME-01 Navigation And Toolbar","Self-healing","","passed","","","Tests.Regression.Home","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-07 Combination Changes Preview Count","Self-healing","","passed","","","Tests.Regression.Design","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-04 Generation Basis Expands And Collapses","Self-healing","","passed","","","Tests.Regression.Design","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","HOME-02 Light Theme Persists Across Login","Self-healing","","passed","","","Tests.Regression.Home","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","COV-02 Loaded Requirement Has Sources And Context","Self-healing","","passed","","","Tests.Regression.Coverage","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","HOME-03 Manual Requirement And Metadata Hint","Self-healing","","passed","","","Tests.Regression.Home","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-09 Unsupported Requirement Import File Is Rejected","Self-healing","","passed","","","Tests.Regression.Import","",""
 "Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.
 
 Self-Healing: investigation\_incomplete
-Ursache (unknown): Der hängende Anmeldespinner und der vorgelagerte RAG-Fehler lassen einen Fehler beim Word-Download unbelegt
-Diagnose-Empfehlung: Der hängende Anmeldespinner und der vorgelagerte RAG-Fehler lassen einen Fehler beim Word-Download unbelegt
-Fix / Entscheidung: Kein Fix übernommen. Die Anmeldung bleibt laut journey-5 im Ladezustand und verhindert den Nachweis der erforderlichen Navigation
-Der hängende Anmeldespinner und der vorgelagerte RAG-Fehler lassen einen Fehler beim Word-Download unbelegt
-Tokenverbrauch des gesamten Healing-Laufs: 1.198.957 Tokens (Eingabe: 1.192.306, Ausgabe: 6.651, davon Eingabe aus Cache: 109.132).
-Journey-Erkundung: Erkundungsbudget beendet; kein bestätigter Ablauf.
-1. wait: Warte auf das Laden der Anmeldeseite. (fehlgeschlagen)
-2. fill: Trage die konfigurierte Testkonto-E-Mail ein, um den Ablauf zur Vorlagenerstellung fortzusetzen.
-3. fill: Trage das konfigurierte Testpasswort ein, um den Vorlagenablauf fortzusetzen.
-4. click: Melde mich mit den konfigurierten Testzugangsdaten an, um den Vorlagenablauf fortzusetzen.
-5. wait: Warte auf die sichtbare Antwort der Anmeldung. (fehlgeschlagen)
+Ursache (unknown): Die Reparatur bleibt unvollständig, da failure-2 bei RAG-Fundstellen laden scheitert und journey-35 eine deaktivierte Kontextprüfung sowie keine ausgewählte Vorlage zeigt
+Diagnose-Empfehlung: AbortError: The operation was aborted
+Fix / Entscheidung: Kein Fix übernommen. Untersuchungsbudget beendet; kein abschließend belegter Fix.
+AbortError: The operation was aborted
+Tokenverbrauch des gesamten Healing-Laufs: 3.965.932 Tokens (Eingabe: 3.943.279, Ausgabe: 22.653, davon Eingabe aus Cache: 152.614). Nur erfasste Werte; der Gesamtverbrauch ist möglicherweise höher.
+Journey-Erkundung: AbortError: The operation was aborted
+1. wait: Die Anwendung lädt noch; ich warte auf die nächste sichtbare Ansicht.
+2. fill: Ich melde mich mit dem konfigurierten Testkonto an, um den Ablauf fortzusetzen.
+3. fill: Ich melde mich mit dem konfigurierten Testkonto an, um den Vorlagenablauf fortzusetzen.
+4. fill: Ich ergänze das konfigurierte Testpasswort für die Anmeldung.
+5. click: Ich sende die Anmeldung ab, um den Vorlagenablauf fortzusetzen.
+6. wait: Die Anmeldung wird noch verarbeitet; ich warte auf die nächste sichtbare Ansicht.
+7. click: Ich öffne den Anforderungsbereich, um zum Vorlagenablauf zurückzukehren.
+8. click: Ich öffne die Anforderungsgenerierung, um den Vorlagenablauf fortzusetzen.
+9. wait: Die gespeicherten Entwürfe werden noch geladen; ich warte auf die nächste sichtbare Änderung.
+10. click: Ich öffne die gespeicherten Entwürfe, um den begonnenen Vorlagenablauf fortzusetzen.
+11. click: Ich öffne den neuesten eigenen Testentwurf, um den Vorlagenablauf weiterzuverfolgen.
+12. wait: Die gespeicherten Entwürfe werden noch geladen; ich warte auf die nächste sichtbare Änderung.
+13. click: Ich konsolidiere die vorhandene manuelle Quelle als Grundlage für den Vorlagenentwurf.
+14. wait: Die Kontextkonsolidierung läuft noch; ich warte auf das Ergebnis.
+15. wait: Die Kontextanalyse läuft noch; ich warte auf das sichtbare Ergebnis.
+16. click: Ich gehe mit dem konsolidierten Kontext zum Auftrag und zur Vorlagenauswahl weiter.
+17. click: Ich öffne die Kontextprüfung, um den bisherigen Prüfpfad zum Vorlagenentwurf fortzusetzen.
 Journey-Zielbewertung: Ob die neue Journey das Ziel erfüllt, ist noch nicht nachgewiesen. Es fehlt ein erfolgreicher normaler Validierungslauf mit den unveränderten fachlichen Prüfungen.
 Schritte und Screenshots: private-journey-comparison/index.html im privaten self-healing-report-Artefakt.","","REQ-GEN-08 Generate Template-Based Draft And Download Word File","Self-healing","","failed","","","Tests.Regression.Requirement","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-04 Requirements XLSX","Self-healing","","passed","","","Tests.Regression.Import","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-01 Object Tree Editor And Version","Self-healing","","passed","","","Tests.Regression.Design","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-06 Risk Scores Are Descending","Self-healing","","passed","","","Tests.Regression.Design","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-08 Logical Case Generation Requires Test Objects","Self-healing","","passed","","","Tests.Regression.Design","",""
 "Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.
 
 Self-Healing: investigation\_incomplete
-Ursache (unknown): Die Anmeldung bleibt laut journey-5 im Ladezustand und verhindert den Nachweis der erforderlichen Navigation
-Diagnose-Empfehlung: Die Anmeldung bleibt laut journey-5 im Ladezustand und verhindert den Nachweis der erforderlichen Navigation
-Fix / Entscheidung: Kein Fix übernommen. Die Anmeldung bleibt laut journey-5 im Ladezustand und verhindert den Nachweis der erforderlichen Navigation
-Der hängende Anmeldespinner und der vorgelagerte RAG-Fehler lassen einen Fehler beim Word-Download unbelegt
-Tokenverbrauch des gesamten Healing-Laufs: 1.198.957 Tokens (Eingabe: 1.192.306, Ausgabe: 6.651, davon Eingabe aus Cache: 109.132).
+Ursache (unknown): journey-17 belegt die hinzugefügte Quelle und verfügbare Konsolidierungsschaltfläche, aber keinen ausgeführten Klick darauf
+Diagnose-Empfehlung: Untersuchungsbudget beendet; kein abschließend belegter Fix.
+Fix / Entscheidung: Kein Fix übernommen. Untersuchungsbudget beendet; kein abschließend belegter Fix.
+AbortError: The operation was aborted
+Tokenverbrauch des gesamten Healing-Laufs: 3.965.932 Tokens (Eingabe: 3.943.279, Ausgabe: 22.653, davon Eingabe aus Cache: 152.614). Nur erfasste Werte; der Gesamtverbrauch ist möglicherweise höher.
+Journey-Erkundung: AbortError: The operation was aborted
+1. wait: Ich warte, bis die Anmeldeseite geladen ist.
+2. fill: Ich gebe die konfigurierte Testkonto-Adresse ein.
+3. fill: Ich gebe das konfigurierte Testpasswort ein.
+4. click: Ich melde mich mit den konfigurierten Testzugangsdaten an, um den Anforderungsentwurf zu öffnen.
+5. wait: Ich warte auf die Antwort der Anmeldung.
+6. click: Ich öffne den Bereich Anforderungen für den manuellen Entwurf.
+7. click: Ich öffne die Anforderungsgenerierung für den manuellen Entwurf.
+8. wait: Ich warte, bis die gespeicherten Entwürfe geladen sind.
+9. click: Ich beginne einen Entwurf, um die manuelle Quelle anschließend analysieren und konsolidieren zu können.
+10. fill: Ich benenne den Entwurf für die manuelle Quellenanalyse.
+11. click: Ich lege den benannten Entwurf an, um die manuelle Quelle hinzuzufügen und zu analysieren.
+12. wait: Ich warte, bis der neue Entwurf bereit ist.
+13. fill: Ich benenne die manuelle Quelle für die Kontextanalyse.
+14. fill: Ich ergänze die fachliche Beschreibung der manuellen Quelle.
+15. click: Ich füge die ausgefüllte manuelle Quelle zum Entwurf hinzu.
+16. wait: Ich warte, bis die laufende Verarbeitung abgeschlossen ist.
 Journey-Zielbewertung: Ob die neue Journey das Ziel erfüllt, ist noch nicht nachgewiesen. Es fehlt ein erfolgreicher normaler Validierungslauf mit den unveränderten fachlichen Prüfungen.
 Schritte und Screenshots: private-journey-comparison/index.html im privaten self-healing-report-Artefakt.","","REQ-GEN-07 Manual Sources Can Be Analyzed And Consolidated","Self-healing","","failed","","","Tests.Regression.Requirement","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-07 Combination Changes Preview Count","Self-healing","","passed","","","Tests.Regression.Design","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","CONTEXT-01 Context cards are visible for Jira requirements","Self-healing","","passed","","","Tests.Regression.Context","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","Anonymous User Sees Login Form","Self-healing","","passed","","","Tests.Smoke.Login","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-08 Logical Case Generation Requires Test Objects","Self-healing","","passed","","","Tests.Regression.Design","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-09 Unsupported Requirement Import File Is Rejected","Self-healing","","passed","","","Tests.Regression.Import","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-10 Unsupported Test Case Import File Is Rejected","Self-healing","","passed","","","Tests.Regression.Import","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","COV-02 Loaded Requirement Has Sources And Context","Self-healing","","passed","","","Tests.Regression.Coverage","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-01 Type And View Selection","Self-healing","","passed","","","Tests.Regression.Import","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-03 Generation Disabled Without Objects","Self-healing","","passed","","","Tests.Regression.Coverage","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-04 Generation Basis Expands And Collapses","Self-healing","","passed","","","Tests.Regression.Design","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","AUTH-01 Login Form Is Available Without Authentication","Self-healing","","passed","","","Tests.Regression.Auth","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-05 Standard Cases And Matching Controls","Self-healing","","passed","","","Tests.Regression.Design","",""
 "Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-ANL-04 INVEST Empty State Info Box","Self-healing","","passed","","","Tests.Regression.Analysis","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-GEN-01 Show Requirement Drafts Without A Loaded Requirement","Self-healing","","passed","","","Tests.Regression.Requirement","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","HOME-03 Manual Requirement And Metadata Hint","Self-healing","","passed","","","Tests.Regression.Home","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-GEN-05 Read-Only Draft Cannot Be Deleted Or Removed","Self-healing","","passed","","","Tests.Regression.Requirement","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-06 Test Cases CSV","Self-healing","","passed","","","Tests.Regression.Import","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","CONTEXT-03 Manual context is saved and retained","Self-healing","","passed","","","Tests.Regression.Context","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-02 Design Methods Editor And Version","Self-healing","","passed","","","Tests.Regression.Design","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-ANL-02 INVEST Analysis Editor And Version","Self-healing","","passed","","","Tests.Regression.Analysis","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","HOME-01 Navigation And Toolbar","Self-healing","","passed","","","Tests.Regression.Home","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-ANL-03 Questions Empty State Info Box","Self-healing","","passed","","","Tests.Regression.Analysis","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","AUTH-01 Login Form Is Available Without Authentication","Self-healing","","passed","","","Tests.Regression.Auth","",""
 "Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","User Can Log In","Self-healing","","passed","","","Tests.Smoke.Login","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-07 Test Cases XLSX","Self-healing","","passed","","","Tests.Regression.Import","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-03 Generation Disabled Without Objects","Self-healing","","passed","","","Tests.Regression.Coverage","",""
 "Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","AUTH-02 Login Form Switches To English","Self-healing","","passed","","","Tests.Regression.Auth","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-04 Requirements XLSX","Self-healing","","passed","","","Tests.Regression.Import","",""
 "Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","COV-01 No Requirement Shows Guidance","Self-healing","","passed","","","Tests.Regression.Coverage","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-03 Requirements CSV","Self-healing","","passed","","","Tests.Regression.Import","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","CONTEXT-03 Manual context is saved and retained","Self-healing","","passed","","","Tests.Regression.Context","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-01 Type And View Selection","Self-healing","","passed","","","Tests.Regression.Import","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","CONTEXT-01 Context cards are visible for Jira requirements","Self-healing","","passed","","","Tests.Regression.Context","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-ANL-02 INVEST Analysis Editor And Version","Self-healing","","passed","","","Tests.Regression.Analysis","",""
 "Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","MATCH-01 No Logical Cases","Self-healing","","passed","","","Tests.Regression.Coverage","",""
-"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","IMPORT-05 Requirements XLS","Self-healing","","passed","","","Tests.Regression.Import","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-GEN-03 Reset Search Hides Requirement Drafts","Self-healing","","passed","","","Tests.Regression.Requirement","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-GEN-04 Draft Filters Are Displayed","Self-healing","","passed","","","Tests.Regression.Requirement","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","HOME-05 Jira Requirement And Metadata","Self-healing","","passed","","","Tests.Regression.Home","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","REQ-GEN-05 Read-Only Draft Cannot Be Deleted Or Removed","Self-healing","","passed","","","Tests.Regression.Requirement","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","Anonymous User Sees Login Form","Self-healing","","passed","","","Tests.Smoke.Login","",""
+"Ergebnis des ursprünglichen Laufs oder einer bestätigten Prüfung nach Merge. Diagnose-Neuläufe ändern diesen Status nicht.","","DESIGN-01 Object Tree Editor And Version","Self-healing","","passed","","","Tests.Regression.Design","",""

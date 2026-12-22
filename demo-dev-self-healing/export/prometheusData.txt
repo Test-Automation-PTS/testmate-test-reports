@@ -9,6 +9,6 @@ launch_time_max_duration 0
 launch_time_sum_duration 0
 launch_time_start 0
 launch_time_stop 0
-launch_problems_ui_element_or_navigation 2
+launch_problems_other_assertion_failures 2
 launch_retries_retries 0
 launch_retries_run 44
