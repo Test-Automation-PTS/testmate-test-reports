@@ -1,1 +1,1 @@
-{"reportName":"Playbot report · demo-dev · run #194","testRuns":[],"statistic":{"failed":1,"broken":0,"skipped":0,"passed":43,"unknown":0,"total":44},"time":{"start":1798052112604,"stop":1798052890545,"duration":777941,"minDuration":5399,"maxDuration":414736,"sumDuration":1749205}}
+{"reportName":"Playbot report · demo-dev · run #354","testRuns":[],"statistic":{"failed":0,"broken":0,"skipped":0,"passed":44,"unknown":0,"total":44},"time":{"start":1798062921792,"stop":1798063371388,"duration":449596,"minDuration":3138,"maxDuration":139906,"sumDuration":1410893}}
