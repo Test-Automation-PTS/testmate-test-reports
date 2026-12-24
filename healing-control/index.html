@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fRO//RN7CEUzlIcTi3Gia9L/iDzai22x8FeUZJ6koU4='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I2NGXiem8wOwceOoEa7exB6Fz3W23wILvRhxUCv9USk='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Self-Healing · TestMate</title>
 <style>
 *{box-sizing:border-box}
@@ -20,6 +20,11 @@ button,select{cursor:pointer}button:hover,select:hover{background:#eef6fa}
 button:disabled{opacity:.6;cursor:progress}button svg{margin-right:6px}
 .cards,.layout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .cards{margin-bottom:20px}.cards>div,section{background:white;border:1px solid #dae3eb;border-radius:14px;box-shadow:0 2px 3px #153d5505}
+#impact{padding:20px 24px;margin-bottom:16px;background:#102f47;color:white;display:flex;align-items:center;gap:22px}
+#impact .score{font-size:clamp(28px,4vw,48px);font-weight:750;line-height:1.15;letter-spacing:-.04em;color:#82edd1;white-space:nowrap}
+#impact small,#impact p{color:#d4e4ee}#impact h2{color:white;margin:3px 0 6px;font-size:21px}
+#impact p{font-size:14px;margin:0}#impact a{color:#82edd1}
+@media(max-width:620px){#impact{align-items:flex-start;flex-direction:column;gap:6px;padding:16px}}
 .cards>div{padding:16px 20px}.cards strong{display:block;font-size:27px;line-height:1.55;letter-spacing:-.035em}
 .layout{grid-template-columns:minmax(290px,32%) minmax(0,1fr);align-items:start}
 .pad{padding:20px}.bar{height:6px;display:flex;background:#e1e8ed;border-radius:5px;overflow:hidden;margin-top:8px}
@@ -50,6 +55,7 @@ footer{margin-top:20px}.notice{background:#fff4d8;padding:14px;border-radius:8px
 <noscript>Für die interaktive Ansicht bitte JavaScript aktivieren.</noscript>
 <div id="notice" class="notice" hidden role="alert"></div>
 <div id="content" hidden>
+<section id="impact" aria-live="polite" aria-label="Bestätigte Reparaturen"></section>
 <div class="cards" id="cards"></div>
 <div class="layout"><section><div class="row spread pad"><h2>Verlauf</h2><small id="count"></small></div><div id="runs"></div></section>
 <section><div class="pad row spread"><div><h2 id="heading"></h2><p id="stamp" class="fine"></p></div><div id="links" class="files"></div></div>
@@ -59,7 +65,7 @@ footer{margin-top:20px}.notice{background:#fff4d8;padding:14px;border-radius:8px
 <div id="cases" class="scroll"></div>
 </section></div></div>
 <footer class="fine"><div class="row spread"><a href="../self-healing/">Healing-Berichte und PR-Status ↗</a><a href="https://github.com/Test-Automation-PTS/testmate-test-reports">GitHub ↗</a></div>
-<p>Stand der veröffentlichten Demo-Berichte seit dem 22.12.2026. Nur eine erfolgreiche Nachprüfung nach dem Merge bestätigt einen Fix. GitHub-Jobs und Pull Requests erfordern Repository-Zugriff.</p></footer>
+<p>Die Pipeline veröffentlicht die Ergebnisse am Laufende. Die Bilanz umfasst alle veröffentlichten Healing-Berichte der gewählten Umgebung seit dem 22.12.2026. Der Verlauf zeigt bis zu 20 E2E-Läufe. GitHub-Jobs und Pull Requests erfordern Repository-Zugriff.</p></footer>
 </main>
 <script>'use strict';
 const $=id=>document.getElementById(id);
@@ -84,6 +90,47 @@ async function read(path){
   if(!response.ok)throw Error('Missing publication');
   return response.json();
 }
+const confirmed=h=>h.verified===true&&h.after===0&&h.before>0;
+function attempts(env,history){
+  if(!Array.isArray(history))return null;
+  const keys=new Set(),sources=new Map(),jobs=[];
+  for(const h of history){
+    if(!h||!['demo-dev','demo-test'].includes(h.environment))return null;
+    if(h.environment!==env)continue;
+    if(!positive(h.source)||!positive(h.source_attempt)||!positive(h.run)||!positive(h.attempt)||
+      !count(h.before)||!count(h.after)||typeof h.verified!=='boolean')return null;
+    if(h.source<51047295139)continue;
+    const key=h.run+'-'+h.attempt,source=h.source+'-'+h.source_attempt;
+    if(keys.has(key)||(sources.has(source)&&sources.get(source)!==h.before))return null;
+    keys.add(key);sources.set(source,h.before);jobs.push(h);
+  }
+  return jobs;
+}
+function impact(jobs){
+  const box=$('impact');
+  if(!jobs){
+    box.textContent='Reparaturbilanz derzeit nicht verfügbar. Die Healing-Daten fehlen oder sind widersprüchlich.';
+    return;
+  }
+  const sources=new Map();
+  for(const h of jobs){
+    const key=h.source+'-'+h.source_attempt;
+    if(!sources.has(key)||confirmed(h))sources.set(key,h);
+  }
+  let total=0,fixed=0;
+  for(const h of sources.values()){
+    total+=h.before;
+    if(confirmed(h))fixed+=h.before;
+  }
+  const title=!total?'Noch keine Testfehler mit Healing-Bericht':
+    !fixed?'Noch keine bestätigte Reparatur':
+    fixed===1?'Eine Reparatur nach dem Merge bestätigt':fixed+' Reparaturen nach dem Merge bestätigt';
+  const proof=jobs.find(confirmed);
+  const more=proof?' · '+job(proof.run,proof.attempt,'Nachweis'):'';
+  box.innerHTML='<div class="score">'+fixed+' / '+total+'</div><div><small>Behobene Testfehler · '+
+    jobs.length+(jobs.length===1?' Healing-Versuch':' Healing-Versuche')+'</small><h2>'+title+'</h2>'+
+    '<p>Jeder Fehler zählt einmal je E2E-Lauf und Versuch. Erst ein erfolgreicher Nachtest nach dem Merge zählt als Reparatur.'+more+'</p></div>';
+}
 function historyRows(env,trend,healing){
   const prefix='https://test-automation-pts.github.io/testmate-test-reports/'+env+'/runs/';
   const seen=new Set(),result=[];
@@ -98,8 +145,7 @@ function historyRows(env,trend,healing){
     if(!positive(entry.buildOrder)||!positive(number)||!stats||!positive(stats.total)||
       !Object.keys(statuses).every(k=>count(stats[k]))||
       Object.keys(statuses).reduce((sum,k)=>sum+stats[k],0)!==stats.total)throw Error('Invalid totals');
-    const jobs=healing?.filter(h=>h?.environment===env&&h.source===id&&h.source_attempt===attempt&&
-      positive(h.run)&&positive(h.attempt)&&count(h.before)&&count(h.after)&&typeof h.verified==='boolean')??null;
+    const jobs=healing?.filter(h=>h.source===id&&h.source_attempt===attempt)??null;
     seen.add(key);
     result.push({env,id,attempt,key,number,stats,jobs,errors:stats.failed+stats.broken,
       folder:env+'/runs/'+key+'/allure/'});
@@ -108,12 +154,11 @@ function historyRows(env,trend,healing){
 }
 function renderHistory(){
   const first=runs[0],ok=runs.filter(r=>r.stats.passed===r.stats.total).length;
-  const jobs=runs.flatMap(r=>r.jobs||[]);
   const card=(label,value,info,cls='')=>'<div><small>'+label+'</small><strong class="'+cls+'">'+value+'</strong><small>'+info+'</small></div>';
   $('cards').innerHTML=card('Letzter Lauf','#'+first.number,'Versuch '+first.attempt)+
     card('Tests bestanden',first.stats.passed+' / '+first.stats.total,first.errors+' Fehler · '+first.stats.skipped+' übersprungen',first.errors?'bad':first.stats.passed===first.stats.total?'good':'')+
     card('Fehlerfrei',ok+' / '+runs.length,'Läufe mit allen Tests grün')+
-    card('Healing-Versuche',first.jobs?jobs.length:'–',first.jobs?jobs.filter(h=>h.verified&&h.after===0&&h.before>0).length+' nach Merge bestätigt':'Daten fehlen');
+    card('Healing im letzten Lauf',first.jobs?first.jobs.length:'–',!first.jobs?'Daten fehlen':first.jobs.some(confirmed)?'Nach Merge bestätigt':first.jobs.length?'Kein bestätigter Fix':first.errors?'Kein Bericht vorhanden':'Kein Healing nötig');
   $('count').textContent=runs.length+' Läufe';
   $('runs').replaceChildren(...runs.map((r,i)=>{
     const b=document.createElement('button'),s=r.stats;
@@ -132,7 +177,7 @@ function diagnosis(r){
     '<h3 class="good">Alle Tests bestanden</h3><p>Kein Healing erforderlich.</p>':
     '<h3>Kein Healing-Bericht veröffentlicht</h3><p>Den aktuellen Jobstatus findest du in GitHub Actions.</p>';
   return r.jobs.map(h=>{
-    const verified=h.verified&&h.after===0&&h.before>0;
+    const verified=confirmed(h);
     const pr=positive(h.pr)?link(repo+'/pull/'+h.pr,'PR #'+h.pr)+link(repo+'/pull/'+h.pr+'/files','Diff')+link(repo+'/pull/'+h.pr+'/checks','CI'):'Kein PR im Bericht';
     return '<article><h3 class="'+(verified?'good':'muted')+'">'+(verified?'Fix nach Merge bestätigt':'Kein bestätigter Fix')+'</h3>'+
       '<p>Fehler im Healing-Bericht · '+h.before+' → '+h.after+'</p><div class="files">'+
@@ -200,13 +245,19 @@ async function refresh(force=false){
   try{
     const [trend,heal,pub]=await Promise.all([read(env+'/history/history-trend.json'),read('self-healing/runs.json').catch(()=>null),read(env+'/publication.json')]);
     if(token!==version)return;
-    const next=historyRows(env,trend,Array.isArray(heal)?heal:null);
+    let jobs=attempts(env,heal);
+    const next=historyRows(env,trend,jobs);
+    if(next.some(r=>r.jobs?.some(h=>h.before!==r.errors))){
+      jobs=null;
+      for(const row of next)row.jobs=null;
+    }
     if(pub.environment!==env||pub.source_repository!=='Test-Automation-PTS/testmate-test'||
       (next.length&&(next[0].key!==pub.run_key||next[0].number!==pub.run_number)))throw Error('Mixed versions');
     $('sync').textContent='Geprüft um '+new Date().toLocaleTimeString('de-DE')+' · Aktualisierung jede Minute';
     $('content').hidden=!next.length;
     if(!next.length){warn('Seit dem 22.12.2026 liegt für diese Umgebung kein neuer Demo-Bericht vor.');signature='';return;}
-    warn(Array.isArray(heal)?'':'Healing-Status derzeit nicht verfügbar.');
+    impact(jobs);
+    warn('');
     const sig=JSON.stringify(next);
     if(force||signature!==sig){
       if(selected===runs[0]?.key||!next.some(r=>r.key===selected))selected=next[0].key;
@@ -216,7 +267,9 @@ async function refresh(force=false){
     if(token===version){warn('Berichte konnten nicht aktualisiert werden. Bitte erneut versuchen.');$('sync').textContent='Aktualisierung ausstehend';}
   }finally{if(token===version)$('refresh').disabled=false;}
 }
-$('env').onchange=$('refresh').onclick=()=>refresh(true);
+$('env').value=location.hash==='#demo-test'?'demo-test':'demo-dev';
+$('env').onchange=()=>{location.hash=$('env').value;refresh(true);};
+$('refresh').onclick=()=>refresh(true);
 $('filter').onchange=$('search').oninput=table;
 function tick(){if(!document.hidden&&!$('refresh').disabled)refresh();}
 document.addEventListener('visibilitychange',tick);
