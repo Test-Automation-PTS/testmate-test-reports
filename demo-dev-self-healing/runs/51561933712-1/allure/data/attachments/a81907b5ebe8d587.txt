@@ -1,0 +1,23 @@
+### Self-Healing: validation\_failed
+
+Selbständige Untersuchung von 1 Testfällen; Analyse, Reparatur und gezielte Neuläufe teilen sich maximal 300 Sekunden pro Testfall. Die vollständige Regression erfolgt anschließend.
+
+**Fix / Entscheidung:** Kein Fix übernommen: Der Vorschlag hat die Validierung nicht bestanden (45 bestanden, 2 fehlgeschlagen, 4 übersprungen). Reparierter Test bestanden; vollständige Regression steht noch aus.
+
+- **Tests.Smoke.Login::Anonymous User Sees Login Form** (unklar): Reparierter Test bestanden; vollständige Regression steht noch aus. Reparierter Test bestanden; vollständige Regression steht noch aus.
+
+**Aktive Journey-Erkundung:** Aktive Journey-Erkundung: 1 bestehende Fehler untersucht, 1 UI-Aktionen, 1 mögliche Abläufe. Ein gefundener Ablauf ist noch kein validierter Fix.
+
+- **Tests.Smoke.Login::Anonymous User Sees Login Form**: Die Anmeldemaske ist jetzt sichtbar: E-Mail- und Passwortfeld sowie „Anmelden“ sind erreichbar. Der vorherige Seitenlade-Timeout bleibt ungeklärt; der unveränderte Geschäftscheck kann ausgeführt werden.
+  - 1. wait: Die Anmeldeseite lädt noch; ich warte kurz auf eine sichtbare Änderung.
+
+**Journey-Vergleich: alter und neuer Ablauf**
+
+- **Tests.Smoke.Login::Anonymous User Sees Login Form**: Die neue Journey erfüllt das geprüfte Ziel in diesem Lauf nicht. Eine unabhängige Akzeptanzprüfung ist trotz des reparierten Testablaufs fehlgeschlagen.
+
+Schritte und Screenshots links/rechts: `private-journey-comparison/index.html` im privaten `self-healing-report`-Artefakt herunterladen und öffnen.
+[Privates Vergleichsartefakt im Actions-Lauf](https://github.com/Test-Automation-PTS/testmate-test/actions/runs/51561933712)
+
+**Tokens:** Tokenverbrauch des gesamten Healing-Laufs: 260.399 Tokens (Eingabe: 258.221, Ausgabe: 2.178, davon Eingabe aus Cache: 0).
+
+Diagnose und Erkundung ersetzen weder das ursprüngliche Testergebnis noch die normale Validierung eines Fixes.
