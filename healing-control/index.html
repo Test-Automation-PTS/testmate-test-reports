@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I2NGXiem8wOwceOoEa7exB6Fz3W23wILvRhxUCv9USk='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m5a9MkAzqzo91RzklXLGPtJBzx+QCEvAnWz80f67Qgg='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Self-Healing · TestMate</title>
 <style>
 *{box-sizing:border-box}
@@ -90,7 +90,13 @@ async function read(path){
   if(!response.ok)throw Error('Missing publication');
   return response.json();
 }
-const confirmed=h=>h.verified===true&&h.after===0&&h.before>0;
+const verificationLabels={
+  no_merge:'Kein Merge im Bericht',
+  failed:'Prüfjob nach Merge fehlgeschlagen',
+  incomplete:'Nachprüfung nach Merge unvollständig',
+  passed:'Nachprüfung nach Merge bestanden'
+};
+const confirmed=h=>h.verified===true&&h.verification==='passed'&&h.after===0&&h.before>0;
 function attempts(env,history){
   if(!Array.isArray(history))return null;
   const keys=new Set(),sources=new Map(),jobs=[];
@@ -100,6 +106,9 @@ function attempts(env,history){
     if(!positive(h.source)||!positive(h.source_attempt)||!positive(h.run)||!positive(h.attempt)||
       !count(h.before)||!count(h.after)||typeof h.verified!=='boolean')return null;
     if(h.source<51047295139)continue;
+    // Older reports have no job result. Never infer a successful check from them.
+    if(h.verification!==undefined&&(typeof h.verification!=='string'||!Object.hasOwn(verificationLabels,h.verification)))return null;
+    if(h.verified!==(h.verification==='passed')||(h.verified&&!confirmed(h)))return null;
     const key=h.run+'-'+h.attempt,source=h.source+'-'+h.source_attempt;
     if(keys.has(key)||(sources.has(source)&&sources.get(source)!==h.before))return null;
     keys.add(key);sources.set(source,h.before);jobs.push(h);
@@ -178,9 +187,10 @@ function diagnosis(r){
     '<h3>Kein Healing-Bericht veröffentlicht</h3><p>Den aktuellen Jobstatus findest du in GitHub Actions.</p>';
   return r.jobs.map(h=>{
     const verified=confirmed(h);
+    const verification=verificationLabels[h.verification]??'Nachprüfung im Bericht nicht ausgewiesen';
     const pr=positive(h.pr)?link(repo+'/pull/'+h.pr,'PR #'+h.pr)+link(repo+'/pull/'+h.pr+'/files','Diff')+link(repo+'/pull/'+h.pr+'/checks','CI'):'Kein PR im Bericht';
     return '<article><h3 class="'+(verified?'good':'muted')+'">'+(verified?'Fix nach Merge bestätigt':'Kein bestätigter Fix')+'</h3>'+
-      '<p>Fehler im Healing-Bericht · '+h.before+' → '+h.after+'</p><div class="files">'+
+      '<p>'+verification+'</p><p>Fehler im Healing-Bericht · '+h.before+' → '+h.after+'</p><div class="files">'+
       job(h.run,h.attempt,'Healing · Versuch '+h.attempt)+pr+'</div></article>';
   }).join('');
 }
