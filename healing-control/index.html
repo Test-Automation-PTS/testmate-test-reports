@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m5a9MkAzqzo91RzklXLGPtJBzx+QCEvAnWz80f67Qgg='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uSnWIqVnsgTaUWNG47xKmiUkOAwmBjJds2seoY8w79w='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Self-Healing · TestMate</title>
 <style>
 *{box-sizing:border-box}
@@ -96,7 +96,7 @@ const verificationLabels={
   incomplete:'Nachprüfung nach Merge unvollständig',
   passed:'Nachprüfung nach Merge bestanden'
 };
-const confirmed=h=>h.verified===true&&h.verification==='passed'&&h.after===0&&h.before>0;
+const confirmed=h=>h.verified===true&&h.verification==='passed'&&positive(h.pr)&&h.after===0&&h.before>0;
 function attempts(env,history){
   if(!Array.isArray(history))return null;
   const keys=new Set(),sources=new Map(),jobs=[];
