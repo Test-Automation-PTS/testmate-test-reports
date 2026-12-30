@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R8Mr4UqDMIz3QXN6AIOP4a0Y2gOpk2awwjWKKCl986o='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e+OMIN3cMVY0nz7HBp70z+Hi0QJwALMkLP6Q8m7f7Es='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Self-Healing · TestMate</title>
 <style>
 *{box-sizing:border-box}
@@ -193,11 +193,13 @@ function usageText(usage){
   const unknown='Tokenverbrauch unbekannt';
   if(!usage)return unknown;
   const {tokens,calls,measured,partial}=usage;
-  if(![tokens,calls,measured].every(n=>Number.isSafeInteger(n)&&n>=0)||
-     typeof partial!=='boolean'||measured>calls||(!partial&&measured!==calls)||
-     (!measured&&(calls||tokens)))return unknown;
+  if(![calls,measured].every(n=>Number.isSafeInteger(n)&&n>=0)||
+     typeof partial!=='boolean'||measured>calls||(!partial&&measured!==calls))return unknown;
   const number=n=>n.toLocaleString('de-DE');
-  return (partial?'Mindestens ':'')+number(tokens)+' Tokens · Modellaufrufe mit Messwerten '+number(measured)+' von '+number(calls);
+  const coverage=' · Modellaufrufe mit Messwerten '+number(measured)+' von '+number(calls);
+  if(tokens===null&&calls>0&&measured===0)return unknown+coverage;
+  if(!Number.isSafeInteger(tokens)||tokens<0||(!measured&&(calls||tokens)))return unknown;
+  return (partial?'Mindestens ':'')+number(tokens)+' Tokens'+coverage;
 }
 function diagnosis(r){
   if(!r.jobs)return 'Healing-Berichte derzeit nicht abrufbar.';
