@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e+OMIN3cMVY0nz7HBp70z+Hi0QJwALMkLP6Q8m7f7Es='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XeRdTAD7kQsiKJVu8NdmOvcC1CLq/Knd650kVf1E40s='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Self-Healing · TestMate</title>
 <style>
 *{box-sizing:border-box}
@@ -229,7 +229,7 @@ async function tests(r){
     }
     const key=JSON.stringify(parts);
     if(items.has(key)||typeof node.status!=='string'||!Object.hasOwn(statuses,node.status))throw Error('Ambiguous case');
-    const code=/^(AUTH|CONTEXT|COV|DESIGN|MATCH|HOME|IMPORT|REQ-ANL|REQ-GEN)-[0-9]{2,4}(?= |$)/.exec(node.name);
+    const code=/^(AGENT|AUTH|CONTEXT|COV|DESIGN|MATCH|HOME|IMPORT|REQ-ANL|REQ-GEN)-[0-9]{2,4}(?= |$)/.exec(node.name);
     const label=code?code[0]:'Test '+(++anonymous);
     totals[node.status]++;
     items.set(key,{label,status:node.status,ms:node.time?.duration});
