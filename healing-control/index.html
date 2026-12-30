@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-38wiQi6rYf1nDXUYXZA2OZa/AJnFisPe31VkOiJgj+c='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R8Mr4UqDMIz3QXN6AIOP4a0Y2gOpk2awwjWKKCl986o='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Self-Healing · TestMate</title>
 <style>
 *{box-sizing:border-box}
@@ -189,6 +189,16 @@ function renderHistory(){
     return b;
   }));
 }
+function usageText(usage){
+  const unknown='Tokenverbrauch unbekannt';
+  if(!usage)return unknown;
+  const {tokens,calls,measured,partial}=usage;
+  if(![tokens,calls,measured].every(n=>Number.isSafeInteger(n)&&n>=0)||
+     typeof partial!=='boolean'||measured>calls||(!partial&&measured!==calls)||
+     (!measured&&(calls||tokens)))return unknown;
+  const number=n=>n.toLocaleString('de-DE');
+  return (partial?'Mindestens ':'')+number(tokens)+' Tokens · Modellaufrufe mit Messwerten '+number(measured)+' von '+number(calls);
+}
 function diagnosis(r){
   if(!r.jobs)return 'Healing-Berichte derzeit nicht abrufbar.';
   if(!r.jobs.length)return !r.errors&&r.stats.passed===r.stats.total?
@@ -199,7 +209,8 @@ function diagnosis(r){
     const verification=verificationLabels[h.verification]??'Nachprüfung im Bericht nicht ausgewiesen';
     const pr=positive(h.pr)?link(repo+'/pull/'+h.pr,'PR #'+h.pr)+link(repo+'/pull/'+h.pr+'/files','Diff')+link(repo+'/pull/'+h.pr+'/checks','CI'):'Kein PR im Bericht';
     return '<article><h3 class="'+(verified?'good':'muted')+'">'+(verified?'Fix nach Merge bestätigt':'Kein bestätigter Fix')+'</h3>'+
-      '<p>'+verification+'</p><p>Fehler im Healing-Bericht · '+h.before+' → '+h.after+'</p><div class="files">'+
+      '<p>'+verification+'</p><p>Fehler im Healing-Bericht · '+h.before+' → '+h.after+'</p>'+
+      '<p class="fine">'+usageText(h.usage)+'</p><div class="files">'+
       healingReport(h)+job(h.run,h.attempt,'Actions · Versuch '+h.attempt)+pr+'</div></article>';
   }).join('');
 }
