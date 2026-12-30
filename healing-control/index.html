@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SQJ8XTY0fmGmj07Zt1dsYJAPTqXLJ4RbXjdCbWn7qXw='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-38wiQi6rYf1nDXUYXZA2OZa/AJnFisPe31VkOiJgj+c='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Self-Healing · TestMate</title>
 <style>
 *{box-sizing:border-box}
@@ -98,6 +98,8 @@ const verificationLabels={
   passed:'Nachprüfung nach Merge bestanden'
 };
 const confirmed=h=>h.verified===true&&h.verification==='passed'&&positive(h.pr)&&h.after===0&&h.before>0;
+// attempts() restricts the environment and both IDs. Never follow a URL supplied by the feed.
+const healingReport=h=>link('../'+h.environment+'-self-healing/runs/'+h.run+'-'+h.attempt+'/allure/','Healing-Bericht');
 function attempts(env,history){
   if(!Array.isArray(history))return null;
   const keys=new Set(),sources=new Map(),jobs=[];
@@ -136,7 +138,7 @@ function impact(jobs,history){
     !fixed?'Noch keine bestätigte Reparatur':
     fixed===1?'Eine Reparatur nach dem Merge bestätigt':fixed+' Reparaturen nach dem Merge bestätigt';
   const proof=jobs.find(confirmed);
-  const more=proof?' · '+job(proof.run,proof.attempt,'Nachweis'):'';
+  const more=proof?' · '+healingReport(proof)+' · '+job(proof.run,proof.attempt,'Nachweis in Actions'):'';
   // The trend is bounded. Only report gaps in visible originals, never extrapolate to older runs.
   const missing=history.filter(r=>r.errors&&!r.jobs.length);
   const errors=missing.reduce((sum,r)=>sum+r.errors,0);
@@ -198,7 +200,7 @@ function diagnosis(r){
     const pr=positive(h.pr)?link(repo+'/pull/'+h.pr,'PR #'+h.pr)+link(repo+'/pull/'+h.pr+'/files','Diff')+link(repo+'/pull/'+h.pr+'/checks','CI'):'Kein PR im Bericht';
     return '<article><h3 class="'+(verified?'good':'muted')+'">'+(verified?'Fix nach Merge bestätigt':'Kein bestätigter Fix')+'</h3>'+
       '<p>'+verification+'</p><p>Fehler im Healing-Bericht · '+h.before+' → '+h.after+'</p><div class="files">'+
-      job(h.run,h.attempt,'Healing · Versuch '+h.attempt)+pr+'</div></article>';
+      healingReport(h)+job(h.run,h.attempt,'Actions · Versuch '+h.attempt)+pr+'</div></article>';
   }).join('');
 }
 async function tests(r){
@@ -236,7 +238,7 @@ async function showRun(){
   for(const b of $('runs').children)b.setAttribute('aria-current',String(b.dataset.key===r.key));
   $('heading').textContent='E2E #'+r.number+' · Versuch '+r.attempt;
   $('stamp').textContent='Bericht wird geladen …';
-  $('links').innerHTML=link('../'+r.folder,'Allure')+job(r.id,r.attempt,'GitHub Actions');
+  $('links').innerHTML=link('../'+r.folder,'E2E-Original')+job(r.id,r.attempt,'GitHub Actions');
   $('diagnosis').innerHTML=diagnosis(r);
   $('cases').textContent='';$('cases').scrollTop=0;cases=[];prior=null;
   $('search').disabled=$('filter').disabled=true;
