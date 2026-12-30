@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uSnWIqVnsgTaUWNG47xKmiUkOAwmBjJds2seoY8w79w='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SQJ8XTY0fmGmj07Zt1dsYJAPTqXLJ4RbXjdCbWn7qXw='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Self-Healing · TestMate</title>
 <style>
 *{box-sizing:border-box}
@@ -24,6 +24,7 @@ button:disabled{opacity:.6;cursor:progress}button svg{margin-right:6px}
 #impact .score{font-size:clamp(28px,4vw,48px);font-weight:750;line-height:1.15;letter-spacing:-.04em;color:#82edd1;white-space:nowrap}
 #impact small,#impact p{color:#d4e4ee}#impact h2{color:white;margin:3px 0 6px;font-size:21px}
 #impact p{font-size:14px;margin:0}#impact a{color:#82edd1}
+#impact .gap{margin-top:10px;color:#ffe1a3}
 @media(max-width:620px){#impact{align-items:flex-start;flex-direction:column;gap:6px;padding:16px}}
 .cards>div{padding:16px 20px}.cards strong{display:block;font-size:27px;line-height:1.55;letter-spacing:-.035em}
 .layout{grid-template-columns:minmax(290px,32%) minmax(0,1fr);align-items:start}
@@ -115,7 +116,7 @@ function attempts(env,history){
   }
   return jobs;
 }
-function impact(jobs){
+function impact(jobs,history){
   const box=$('impact');
   if(!jobs){
     box.textContent='Reparaturbilanz derzeit nicht verfügbar. Die Healing-Daten fehlen oder sind widersprüchlich.';
@@ -136,9 +137,14 @@ function impact(jobs){
     fixed===1?'Eine Reparatur nach dem Merge bestätigt':fixed+' Reparaturen nach dem Merge bestätigt';
   const proof=jobs.find(confirmed);
   const more=proof?' · '+job(proof.run,proof.attempt,'Nachweis'):'';
-  box.innerHTML='<div class="score">'+fixed+' / '+total+'</div><div><small>Behobene Testfehler · '+
+  // The trend is bounded. Only report gaps in visible originals, never extrapolate to older runs.
+  const missing=history.filter(r=>r.errors&&!r.jobs.length);
+  const errors=missing.reduce((sum,r)=>sum+r.errors,0);
+  const gap=errors?'<p class="gap"><b>'+errors+' Fehler ohne Healing-Bericht</b> in '+
+    (missing.length===1?'einem angezeigten Lauf':missing.length+' angezeigten Läufen')+'. Diese Fehler fehlen in der Bilanz.</p>':'';
+  box.innerHTML='<div class="score">'+fixed+' / '+total+'</div><div><small>Behobene Testfehler mit Healing-Bericht · '+
     jobs.length+(jobs.length===1?' Healing-Versuch':' Healing-Versuche')+'</small><h2>'+title+'</h2>'+
-    '<p>Jeder Fehler zählt einmal je E2E-Lauf und Versuch. Erst ein erfolgreicher Nachtest nach dem Merge zählt als Reparatur.'+more+'</p></div>';
+    '<p>Jeder Fehler zählt einmal je E2E-Lauf und Versuch. Erst ein erfolgreicher Nachtest nach dem Merge zählt als Reparatur.'+more+'</p>'+gap+'</div>';
 }
 function historyRows(env,trend,healing){
   const prefix='https://test-automation-pts.github.io/testmate-test-reports/'+env+'/runs/';
@@ -175,7 +181,8 @@ function renderHistory(){
     b.setAttribute('aria-current',String(r.key===selected));
     b.innerHTML='<span class="row spread"><b>#'+r.number+' / '+r.attempt+'</b><b class="'+(r.errors?'bad':s.passed===s.total?'good':'muted')+'">'+s.passed+' / '+s.total+' bestanden</b></span>'+
       '<span class="bar"><span class="pass" style="width:'+100*s.passed/s.total+'%"></span><span class="fail" style="width:'+100*r.errors/s.total+'%"></span></span>'+
-      '<small>'+(i===0?'Aktuell · ':'')+r.errors+' Fehler'+(r.jobs?.length?' · '+r.jobs.length+'× Healing':'')+'</small>';
+      '<small>'+(i===0?'Aktuell · ':'')+r.errors+' Fehler'+(r.jobs?.length?' · '+r.jobs.length+'× Healing':
+        r.errors&&r.jobs?' · Ohne Healing-Bericht':'')+'</small>';
     b.onclick=()=>{selected=r.key;$('search').value='';$('filter').value='all';showRun();};
     return b;
   }));
@@ -266,7 +273,7 @@ async function refresh(force=false){
     $('sync').textContent='Geprüft um '+new Date().toLocaleTimeString('de-DE')+' · Aktualisierung jede Minute';
     $('content').hidden=!next.length;
     if(!next.length){warn('Seit dem 22.12.2026 liegt für diese Umgebung kein neuer Demo-Bericht vor.');signature='';return;}
-    impact(jobs);
+    impact(jobs,next);
     warn('');
     const sig=JSON.stringify(next);
     if(force||signature!==sig){
