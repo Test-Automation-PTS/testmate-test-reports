@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XeRdTAD7kQsiKJVu8NdmOvcC1CLq/Knd650kVf1E40s='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mGFggmivncRnx2880B7MH+RJF8nzMbHcRRYpQeI3LwA='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Self-Healing · TestMate</title>
 <style>
 *{box-sizing:border-box}
@@ -112,6 +112,11 @@ function attempts(env,history){
     // Older reports have no job result. Never infer a successful check from them.
     if(h.verification!==undefined&&(typeof h.verification!=='string'||!Object.hasOwn(verificationLabels,h.verification)))return null;
     if(h.verified!==(h.verification==='passed')||(h.verified&&!confirmed(h)))return null;
+    if(h.rerun!==undefined){
+      const {scope,tests}=h.rerun??{};
+      if(!h.verified||!count(tests)||!['failed-only','complete'].includes(scope)||
+         (scope==='failed-only'?tests!==h.before:tests<h.before))return null;
+    }
     const key=h.run+'-'+h.attempt,source=h.source+'-'+h.source_attempt;
     if(keys.has(key)||(sources.has(source)&&sources.get(source)!==h.before))return null;
     keys.add(key);sources.set(source,h.before);jobs.push(h);
@@ -208,7 +213,13 @@ function diagnosis(r){
     '<h3>Kein Healing-Bericht veröffentlicht</h3><p>Den aktuellen Jobstatus findest du in GitHub Actions.</p>';
   return r.jobs.map(h=>{
     const verified=confirmed(h);
-    const verification=verificationLabels[h.verification]??'Nachprüfung im Bericht nicht ausgewiesen';
+    let verification=verificationLabels[h.verification]??'Nachprüfung im Bericht nicht ausgewiesen';
+    if(verified){
+      const n=h.rerun?.tests;
+      verification+=!n?' · Prüfumfang unbekannt':' · '+
+        (h.rerun.scope==='complete'?'Vollständige Auswahl':'Nur ursprüngliche Fehler')+
+        ' · '+n.toLocaleString('de-DE')+(n===1?' Test bestanden':' Tests bestanden');
+    }
     const pr=positive(h.pr)?link(repo+'/pull/'+h.pr,'PR #'+h.pr)+link(repo+'/pull/'+h.pr+'/files','Diff')+link(repo+'/pull/'+h.pr+'/checks','CI'):'Kein PR im Bericht';
     return '<article><h3 class="'+(verified?'good':'muted')+'">'+(verified?'Fix nach Merge bestätigt':'Kein bestätigter Fix')+'</h3>'+
       '<p>'+verification+'</p><p>Fehler im Healing-Bericht · '+h.before+' → '+h.after+'</p>'+
@@ -279,7 +290,8 @@ async function refresh(force=false){
     if(token!==version)return;
     let jobs=attempts(env,heal);
     const next=historyRows(env,trend,jobs);
-    if(next.some(r=>r.jobs?.some(h=>h.before!==r.errors))){
+    if(next.some(r=>r.jobs?.some(h=>h.before!==r.errors||
+      (h.rerun?.scope==='complete'&&h.rerun.tests<r.stats.total)))){
       jobs=null;
       for(const row of next)row.jobs=null;
     }
