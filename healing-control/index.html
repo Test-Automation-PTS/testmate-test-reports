@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mGFggmivncRnx2880B7MH+RJF8nzMbHcRRYpQeI3LwA='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GWpFfViyizv3RE9uMtSr6ln/IGzEVmiZLBrhdIJV/So='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Self-Healing · TestMate</title>
 <style>
 *{box-sizing:border-box}
@@ -37,6 +37,12 @@ button:disabled{opacity:.6;cursor:progress}button svg{margin-right:6px}
 .run small{display:block;margin-top:6px}.run:last-child{border-radius:0 0 12px 12px}
 #diagnosis{margin:0 20px 20px;padding:15px 18px;border-radius:10px;background:#f2f7fb}
 #diagnosis p{margin:6px 0}#diagnosis article+article{border-top:1px solid #d5e0e9;padding-top:10px;margin-top:12px}
+.analysis{background:white;border:1px solid #d6e2eb;border-top:3px solid #006090;border-radius:9px;padding:13px 15px;margin:10px 0;overflow-wrap:anywhere}
+.analysis .numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:10px 0}
+.analysis .numbers strong{display:block;font-size:19px}.analysis small{display:block}
+#healing-history{background:white;border:1px solid #dae3eb;margin:0 0 16px;border-radius:12px;padding:12px 18px}
+#healing-history summary{cursor:pointer;color:#006090;font-weight:600;padding:5px 0}
+#healing-history details{border-top:1px solid #dae3eb;padding:7px 0}
 .files{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
 .tools{border-top:1px solid #e1e8ef;padding:18px 20px}.tools input{width:160px}.tools select,.tools input{font-size:14px}
 .scroll{max-height:480px;overflow:auto;border-radius:0 0 14px 14px}
@@ -58,6 +64,7 @@ footer{margin-top:20px}.notice{background:#fff4d8;padding:14px;border-radius:8px
 <div id="content" hidden>
 <section id="impact" aria-live="polite" aria-label="Bestätigte Reparaturen"></section>
 <div class="cards" id="cards"></div>
+<details id="healing-history" hidden><summary id="history-label">Healing-Läufe</summary><div id="archive"></div></details>
 <div class="layout"><section><div class="row spread pad"><h2>Verlauf</h2><small id="count"></small></div><div id="runs"></div></section>
 <section><div class="pad row spread"><div><h2 id="heading"></h2><p id="stamp" class="fine"></p></div><div id="links" class="files"></div></div>
 <div id="diagnosis"></div>
@@ -206,6 +213,58 @@ function usageText(usage){
   if(!Number.isSafeInteger(tokens)||tokens<0||(!measured&&(calls||tokens)))return unknown;
   return (partial?'Mindestens ':'')+number(tokens)+' Tokens'+coverage;
 }
+// Public run cards contain validated metrics and fixed labels only.
+const decisions={
+  unknown:'Befund unvollständig',incomplete:'Keine bestätigte Änderung',blocked:'Reparatur blockiert',
+  rejected:'Vorschlag abgelehnt',validation_failed:'Gesamtprüfung fehlgeschlagen',
+  validated:'Änderung validiert',product_issue:'Fachliche Prüfung fehlgeschlagen',conflict:'Änderungen widersprechen sich'
+};
+const layerNames={locator:'Locator',action:'Aktion',journey:'Journey'};
+function analysis(h){
+  const a=h.analysis;
+  if(a?.version!==1||!positive(a.number)||a.tests!==h.before||!count(a.tests)||typeof a.complete!=='boolean'||
+    typeof a.decision!=='string'||!Object.hasOwn(decisions,a.decision)||
+    ![a.cycles,a.proposals,a.passed,a.failed,a.rejected,a.blocked,a.environment].every(count)||
+    a.blocked>a.tests||a.environment>a.blocked||a.proposals>a.cycles||
+    a.passed+a.rejected+a.failed>a.proposals||!Array.isArray(a.layers)||a.layers.length>3||
+    !a.layers.every(k=>typeof k==='string'&&Object.hasOwn(layerNames,k))||
+    (a.elapsedMs!==null&&(!Number.isSafeInteger(a.elapsedMs)||a.elapsedMs<0||a.elapsedMs>604800000)))return '';
+  const metric=(label,n)=>'<div><strong>'+(a.complete?n:n?'≥ '+n:'offen')+'</strong><small>'+label+'</small></div>';
+  const time=a.elapsedMs===null?'unbekannt':a.elapsedMs<1000?a.elapsedMs+' ms':duration(a.elapsedMs);
+  const detail=a.environment===a.tests&&a.tests>0&&a.complete&&!a.cycles?
+    'Die Umgebung blockierte alle betroffenen Tests vor der ersten Änderung. Es gab keinen Vorschlag zur Entscheidung.':
+    !a.complete?'Der Verlauf ist unvollständig. Fehlende Messwerte bleiben offen.':
+    a.passed>0&&a.decision==='validation_failed'?'Die Einzelprüfung gelang. Die Gesamtprüfung verhinderte die Übernahme.':
+    a.cycles&&!a.proposals?'Die Untersuchung ergab keine Codeänderung.':
+    a.blocked+' blockiert · '+a.failed+' Einzelprüfungen fehlgeschlagen';
+  return '<div class="analysis"><b>Healing #'+a.number+' / '+h.attempt+' · '+decisions[a.decision]+'</b>'+
+    '<div class="numbers">'+metric('Zyklen',a.cycles)+metric('Vorschläge',a.proposals)+
+    metric('Einzeln bestanden',a.passed)+metric('Abgelehnt',a.rejected)+'</div><p>'+detail+'</p>'+
+    '<small>Healer-Phase · '+time+' · Ebenen der Vorschläge · '+
+    (a.layers.map(k=>layerNames[k]).join(', ')||(a.complete&&!a.proposals?'keine':'unbekannt'))+'</small>'+
+    '<small>Die ausführliche Laufanalyse liegt im privaten Actions-Artefakt, solange es verfügbar ist.</small></div>';
+}
+let archiveKey='';
+function historyArchive(jobs){
+  const box=$('healing-history'),key=JSON.stringify(jobs);
+  box.hidden=!jobs?.length;
+  if(archiveKey===key)return;
+  archiveKey=key;
+  $('archive').replaceChildren();
+  if(!jobs?.length)return;
+  $('history-label').textContent='Alle Healing-Läufe · '+jobs.length;
+  for(const h of jobs){
+    const item=document.createElement('details'),head=document.createElement('summary');
+    const number=positive(h.analysis?.number)?'#'+h.analysis.number:h.run;
+    head.textContent='Healing '+number+' / '+h.attempt+' · '+h.before+' → '+h.after+' Fehler · '+
+      (confirmed(h)?'Bestätigt':'Nicht bestätigt');
+    item.append(head);
+    item.addEventListener('toggle',()=>{
+      if(item.open&&item.childElementCount===1)item.insertAdjacentHTML('beforeend',diagnosis({jobs:[h]}));
+    });
+    $('archive').append(item);
+  }
+}
 function diagnosis(r){
   if(!r.jobs)return 'Healing-Berichte derzeit nicht abrufbar.';
   if(!r.jobs.length)return !r.errors&&r.stats.passed===r.stats.total?
@@ -223,8 +282,8 @@ function diagnosis(r){
     const pr=positive(h.pr)?link(repo+'/pull/'+h.pr,'PR #'+h.pr)+link(repo+'/pull/'+h.pr+'/files','Diff')+link(repo+'/pull/'+h.pr+'/checks','CI'):'Kein PR im Bericht';
     return '<article><h3 class="'+(verified?'good':'muted')+'">'+(verified?'Fix nach Merge bestätigt':'Kein bestätigter Fix')+'</h3>'+
       '<p>'+verification+'</p><p>Fehler im Healing-Bericht · '+h.before+' → '+h.after+'</p>'+
-      '<p class="fine">'+usageText(h.usage)+'</p><div class="files">'+
-      healingReport(h)+job(h.run,h.attempt,'Actions · Versuch '+h.attempt)+pr+'</div></article>';
+      analysis(h)+'<p class="fine">'+usageText(h.usage)+'</p><div class="files">'+
+      healingReport(h)+job(h.run,h.attempt,'Actions · Versuch '+h.attempt)+job(h.source,h.source_attempt,'E2E in Actions')+pr+'</div></article>';
   }).join('');
 }
 async function tests(r){
@@ -301,6 +360,7 @@ async function refresh(force=false){
     $('content').hidden=!next.length;
     if(!next.length){warn('Seit dem 22.12.2026 liegt für diese Umgebung kein neuer Demo-Bericht vor.');signature='';return;}
     impact(jobs,next);
+    historyArchive(jobs);
     warn('');
     const sig=JSON.stringify(next);
     if(force||signature!==sig){
